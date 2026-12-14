@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab maya lampu sakelar</title>
+<meta name="claude:search" content="Simulasi interaktif lab maya instalasi listrik sederhana: satu lampu dan satu sakelar untuk siswa SMK kelas X TITL. Siswa membaca petunjuk K3, menyambung kabel fasa dan netral antara MCB, sakelar, dan fitting lampu dengan cara klik, lalu menekan sakelar untuk menguji. Lampu menyala bila benar; bila salah muncul pesan letak kesalahan. Tampilan cerah seperti papan praktik.">
+<style>
+:root{color-scheme:light;--bg:#FBF8F1;--card:#FFFEFB;--ink:#1B2A4A;--soft:#4A5670;--line:#D9E1EF;--blue:#2458D6;--blue-d:#1A3FA0;--blue-t:#DCE7FF;--orange:#E8661F;--orange-d:#B04A10;--orange-t:#FFE6D3;--green:#1C7A4C;--green-t:#D8F2E4;--red:#B42318;--red-t:#FDE3E1;--yellow-t:#FFEFB8;--fasa:#8A4B1F;--netral:#2F6FD6}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.12}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(16px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid transparent;font-weight:800;font-size:16px;background:var(--blue);color:#F6F8FF}
+.btn:hover{background:var(--blue-d)}
+.btn.ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{background:var(--blue-t);border-color:var(--blue-t)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{border-bottom:2px solid var(--line);background:var(--card)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.brand small{display:block;font-weight:600;color:var(--soft);font-size:14px}
+.k3link{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.k3{padding-block:clamp(28px,5vw,60px)}
+.k3 .wrap{max-width:860px}
+.k3 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin-bottom:12px}
+.k3 .lead{color:var(--soft);font-size:18px;margin-bottom:22px}
+.k3card{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:clamp(18px,3.5vw,32px)}
+.k3card h2{font-size:22px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.k3list{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:12px}
+.k3list li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.k3list b{display:block}
+.k3list span.n{width:40px;height:40px;border-radius:12px;background:var(--orange-t);color:var(--orange-d);display:grid;place-items:center;font-weight:800}
+.k3list p{color:var(--soft);font-size:16px}
+.goal{margin-top:18px;background:var(--blue-t);border-radius:18px;padding:14px 18px;color:var(--blue-d);font-weight:700}
+.lab{padding-block:clamp(16px,3vw,32px)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,2.5vw,28px);align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.boardbox{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:clamp(8px,1.6vw,16px)}
+.boardbox svg{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.legend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;font-size:14px;color:var(--soft);font-weight:700;padding:6px 0 2px}
+.legend i{display:inline-block;width:28px;height:6px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.term{cursor:pointer;outline:none}
+.term .ring{fill:#FFFEFB;stroke:#4A5670;stroke-width:4;transition:stroke .15s}
+.term .dot{fill:#4A5670}
+.term:hover .ring{stroke:var(--orange)}
+.term:focus-visible .ring{stroke:var(--orange);stroke-width:6}
+.term.sel .ring{stroke:var(--orange);stroke-width:6;fill:#FFE6D3}
+.term.bad .ring{stroke:var(--red);stroke-width:6;fill:#FDE3E1}
+.tl{font-size:15px;font-weight:800;fill:var(--ink)}
+.ts{font-size:13px;font-weight:700;fill:var(--soft)}
+.wire{fill:none;stroke-width:7;stroke-linecap:round}
+.wirehit{fill:none;stroke:transparent;stroke-width:22;cursor:pointer}
+.rocker{cursor:pointer;outline:none}
+.rocker:focus-visible rect.body{stroke:var(--orange);stroke-width:5}
+.glow{transition:opacity .3s}
+.side{display:grid;gap:14px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px 20px}
+.panel h2{font-size:20px;margin-bottom:8px}
+.panel p{color:var(--soft);font-size:16px}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stat span{font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px;background:var(--blue-t);color:var(--blue-d)}
+.msg{border-radius:20px;padding:16px 18px;display:grid;gap:6px}
+.msg strong{font-size:18px}
+.msg p{font-size:16px}
+.msg.info{background:var(--blue-t)}
+.msg.info strong{color:var(--blue-d)}
+.msg.ok{background:var(--green-t)}
+.msg.ok strong{color:var(--green)}
+.msg.err{background:var(--orange-t)}
+.msg.err strong{color:var(--orange-d)}
+.msg.short{background:var(--red-t)}
+.msg.short strong{color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools .btn{font-size:15px;min-height:44px;padding:8px 18px}
+details.hint{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 18px}
+details.hint summary{font-weight:800;cursor:pointer;min-height:28px}
+details.hint ol{margin:10px 0 0;padding-left:22px;color:var(--soft);font-size:16px;display:grid;gap:6px}
+.foot{border-top:2px solid var(--line);margin-top:24px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:18px;font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#E8661F"/><circle cx="20" cy="17" r="8" fill="#FFEFB8"/><rect x="16" y="25" width="8" height="6" rx="2" fill="#FFFEFB"/></svg>
+      <div>Lab Maya Instalasi Listrik<small>Kelas X TITL · 1 lampu 1 sakelar</small></div>
+    </div>
+    <button class="k3link" id="bukaK3" hidden>Petunjuk K3</button>
+  </div>
+</header>
+<main>
+<section class="k3" data-screen="k3">
+  <div class="wrap">
+    <h1>Simulasi Rangkaian 1 Lampu 1 Sakelar</h1>
+    <p class="lead">Sambungkan kabel dari MCB ke sakelar dan fitting lampu, lalu tekan sakelar untuk menguji. Baca dulu petunjuk keselamatan di bawah ini.</p>
+    <div class="k3card">
+      <h2><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 26 24H2Z" fill="#FFEFB8" stroke="#B04A10" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 10v7" stroke="#B04A10" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="20.5" r="1.8" fill="#B04A10"/></svg>Petunjuk K3 sebelum mulai</h2>
+      <ol class="k3list">
+        <li><span class="n">1</span><div><b>Matikan MCB sebelum memasang kabel</b><p>Semua penyambungan kabel dilakukan saat rangkaian tidak bertegangan.</p></div></li>
+        <li><span class="n">2</span><div><b>Pakai alat berisolasi dan alas kaki kering</b><p>Obeng dan tang harus bergagang isolasi; lantai dan tangan dalam keadaan kering.</p></div></li>
+        <li><span class="n">3</span><div><b>Sakelar wajib memutus kabel fasa</b><p>Jika sakelar dipasang di netral, fitting tetap bertegangan walau lampu padam.</p></div></li>
+        <li><span class="n">4</span><div><b>Periksa ulang sebelum MCB dinyalakan</b><p>Pastikan tidak ada sambungan fasa dan netral yang bertemu langsung.</p></div></li>
+      </ol>
+      <button class="btn" id="mulai">Saya paham, mulai praktik</button>
+      <p class="goal">Target: lampu menyala saat sakelar ON dan padam saat sakelar OFF, dengan sakelar memutus kabel fasa.</p>
+    </div>
+  </div>
+</section>
+<section class="lab" data-screen="lab" hidden>
+  <div class="wrap grid">
+    <div class="boardbox">
+      <svg id="board" viewBox="0 0 640 492" role="group" aria-label="Papan praktik: MCB, sakelar, dan fitting lampu">
+        <rect x="4" y="4" width="632" height="484" rx="24" fill="#FFF6E6" stroke="#EED9B5" stroke-width="3"/>
+        <g fill="#EED9B5" opacity=".7" id="dots"></g>
+        <rect x="40" y="30" width="190" height="168" rx="18" fill="#FFFEFB" stroke="#1B2A4A" stroke-width="3"/>
+        <text x="135" y="58" text-anchor="middle" class="tl">MCB 220 V</text>
+        <rect x="112" y="70" width="46" height="62" rx="10" fill="#E9EDF5" stroke="#1B2A4A" stroke-width="2.5"/>
+        <rect id="lever" x="120" y="76" width="30" height="26" rx="6" fill="#1C7A4C"/>
+        <text id="leverTxt" x="166" y="106" text-anchor="start" class="ts">ON</text>
+        <rect x="410" y="30" width="190" height="168" rx="18" fill="#FFFEFB" stroke="#1B2A4A" stroke-width="3"/>
+        <text x="505" y="58" text-anchor="middle" class="tl">Sakelar tunggal</text>
+        <g class="rocker" id="rocker" tabindex="0" role="switch" aria-checked="false" aria-label="Sakelar, tekan untuk menguji rangkaian">
+          <rect class="body" x="470" y="68" width="70" height="86" rx="14" fill="#F3F6FC" stroke="#1B2A4A" stroke-width="3"/>
+          <rect id="rockTop" x="478" y="76" width="54" height="35" rx="9" fill="#C9D3E6"/>
+          <rect id="rockBot" x="478" y="111" width="54" height="35" rx="9" fill="#FFFEFB"/>
+          <text id="rockTxt" x="570" y="116" text-anchor="middle" class="tl">OFF</text>
+        </g>
+        <g id="glow" class="glow" opacity="0"><circle cx="320" cy="282" r="92" fill="#FFE27A" opacity=".35"/><circle cx="320" cy="282" r="66" fill="#FFE27A" opacity=".5"/></g>
+        <g transform="translate(0,44)">
+          <path id="bulb" d="M320 196c-27 0-46 20-46 44 0 17 9 28 18 37 5 5 7 10 7 15h42c0-5 2-10 7-15 9-9 18-20 18-37 0-24-19-44-46-44Z" fill="#F1F4FA" stroke="#1B2A4A" stroke-width="3"/>
+          <path id="fil" d="M306 286v-22l7-10 7 12 7-12 7 10v22" fill="none" stroke="#8A94AA" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="296" y="292" width="48" height="12" rx="3" fill="#9AA3B5"/>
+          <rect x="292" y="304" width="56" height="30" rx="6" fill="#3B4A6B"/>
+        </g>
+        <text x="358" y="368" text-anchor="start" class="ts">Fitting lampu</text>
+        <rect x="232" y="402" width="176" height="74" rx="16" fill="#FFFEFB" stroke="#1B2A4A" stroke-width="3"/>
+        <g id="wires"></g>
+        <g id="terms"></g>
+      </svg>
+      <div class="legend"><span><i style="background:#8A4B1F"></i>Kabel fasa</span><span><i style="background:#2F6FD6"></i>Kabel netral</span><span>Klik dua terminal untuk menyambung, klik kabel untuk melepas, tekan sakelar untuk menguji</span></div>
+    </div>
+    <div class="side">
+      <div class="msg info" id="msg" aria-live="polite"><strong>Mulai menyambung kabel</strong><p>Klik satu terminal, lalu klik terminal tujuan. Setelah selesai, tekan sakelar untuk menguji.</p></div>
+      <div class="panel">
+        <h2>Lembar kerja</h2>
+        <p>Pasang rangkaian 1 lampu 1 sakelar dari MCB. Lampu harus menyala saat sakelar ON dan sakelar harus memutus kabel fasa.</p>
+        <div class="stat"><span id="sKabel">Kabel 0</span><span id="sUji">Uji 0 kali</span></div>
+      </div>
+      <div class="tools">
+        <button class="btn ghost" id="undo">Lepas kabel terakhir</button>
+        <button class="btn ghost" id="reset">Ulangi dari awal</button>
+      </div>
+      <details class="hint">
+        <summary>Tampilkan petunjuk langkah</summary>
+        <ol>
+          <li>Sambungkan terminal L (fasa) MCB ke salah satu terminal sakelar.</li>
+          <li>Sambungkan terminal sakelar yang lain ke kontak tengah fitting.</li>
+          <li>Sambungkan terminal N (netral) MCB ke ulir fitting.</li>
+          <li>Tekan sakelar untuk menguji, lalu tekan lagi untuk mematikan.</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Disusun oleh Mohammad Yusron Kholish, S.Kom · SMKS PGRI Singosari</span>
+    <span>Media demo pelatihan: dibuat dengan bantuan Claude AI</span>
+  </div>
+</footer>
+<script>
+{
+const TERM = {
+  L:  {x:90,  y:172, label:'L',  sub:'Fasa',          name:'Terminal L (fasa) MCB'},
+  N:  {x:180, y:172, label:'N',  sub:'Netral',        name:'Terminal N (netral) MCB'},
+  S1: {x:455, y:172, label:'1',  sub:'',              name:'Terminal 1 sakelar'},
+  S2: {x:555, y:172, label:'2',  sub:'',              name:'Terminal 2 sakelar'},
+  LF: {x:280, y:430, label:'',   sub:'Kontak tengah', name:'Kontak tengah fitting'},
+  LN: {x:360, y:430, label:'',   sub:'Ulir',          name:'Ulir fitting'}
+};
+const COLOR = {fasa:'#8A4B1F', netral:'#2F6FD6'};
+const $ = s => document.querySelector(s);
+let S = {screen:'k3', wires:[], sel:null, on:false, tests:0, bad:[], state:'idle'};
+{let d='';for(let x=30;x<630;x+=30)for(let y=30;y<480;y+=30)d+=`<circle cx="${x}" cy="${y}" r="1.6"/>`;$('#dots').innerHTML=d}
+const key = (a,b) => [a,b].sort().join('-');
+const has = (a,b) => S.wires.some(w => key(w[0],w[1]) === key(a,b));
+const used = t => S.wires.some(w => w.includes(t));
+const wireColor = ([a,b]) => (['N','LN'].includes(a) || ['N','LN'].includes(b)) ? COLOR.netral : COLOR.fasa;
+function nets(on){
+  const p = {}; Object.keys(TERM).forEach(t => p[t] = t);
+  const f = x => p[x] === x ? x : (p[x] = f(p[x]));
+  const u = (a,b) => { p[f(a)] = f(b) };
+  S.wires.forEach(([a,b]) => u(a,b));
+  if(on) u('S1','S2');
+  return (a,b) => f(a) === f(b);
+}
+function diagnose(){
+  const on = nets(true), off = nets(false);
+  if(has('L','N')) return {kind:'short', bad:['L','N'], title:'Hubung singkat!', msg:'Terminal L dan N MCB disambung langsung. Di instalasi nyata MCB akan trip dan kabel bisa terbakar. Lepas kabel tersebut.'};
+  if(on('L','N')) return {kind:'short', bad:['L','N'], title:'Hubung singkat!', msg:'Jalur fasa dan netral bertemu tanpa melewati lampu, sehingga MCB trip. Cari kabel yang menyatukan jalur fasa dan netral.'};
+  if(on('LF','LN')) return {kind:'err', bad:['LF','LN'], title:'Lampu dihubung singkat', msg:'Kontak tengah dan ulir fitting tersambung langsung, sehingga arus tidak melewati lampu.'};
+  if(has('S1','S2')) return {kind:'err', bad:['S1','S2'], title:'Sakelar dijembatani', msg:'Kedua terminal sakelar disambung langsung, sehingga sakelar tidak bisa memutus arus.'};
+  const fwd = on('L','LF') && on('N','LN'), rev = on('L','LN') && on('N','LF');
+  if(fwd || rev){
+    const lt = fwd ? 'LF' : 'LN', nt = fwd ? 'LN' : 'LF';
+    const fasaTetap = off('L', lt), netralTetap = off('N', nt);
+    if(fasaTetap && netralTetap) return {kind:'err', lit:true, bad:['L', lt], title:'Lampu tidak bisa dimatikan', msg:'Sakelar tidak ikut memutus arus: fasa dan netral langsung menuju lampu. Pindahkan kabel fasa agar lewat sakelar dulu.'};
+    if(fasaTetap) return {kind:'err', lit:true, bad:['N','S1','S2'], title:'Sakelar terpasang di netral', msg:'Lampu memang bisa dimatikan, tetapi saat sakelar OFF fitting tetap bertegangan dan berbahaya. Sakelar harus memutus kabel fasa.'};
+    if(rev) return {kind:'err', lit:true, bad:['LF','LN'], title:'Fasa masuk ke ulir', msg:'Lampu menyala, tetapi fasa dari sakelar masuk ke ulir fitting. Fasa harus ke kontak tengah, netral ke ulir.'};
+    return {kind:'ok', lit:true, bad:[]};
+  }
+  const miss = [['L','Terminal L (fasa) MCB belum tersambung.'],['N','Terminal N (netral) MCB belum tersambung.'],['LF','Kontak tengah fitting belum tersambung.'],['LN','Ulir fitting belum tersambung.']].find(([t]) => !used(t));
+  if(miss) return {kind:'err', bad:[miss[0]], title:'Rangkaian belum lengkap', msg:miss[1]};
+  if(!used('S1') && !used('S2')) return {kind:'err', bad:['S1','S2'], title:'Rangkaian belum lengkap', msg:'Sakelar belum tersambung ke rangkaian.'};
+  return {kind:'err', bad:[], title:'Rangkaian belum tertutup', msg:'Arus belum punya jalur dari fasa ke netral melalui lampu. Ikuti alur: L → sakelar → kontak tengah, lalu ulir → N.'};
+}
+function setMsg(kind, title, text){
+  const m = $('#msg');
+  m.className = 'msg ' + kind;
+  m.innerHTML = '';
+  const st = document.createElement('strong'); st.textContent = title;
+  const p = document.createElement('p'); p.textContent = text;
+  m.append(st, p);
+}
+function wirePath(a,b){
+  const A = TERM[a], B = TERM[b];
+  const mx = (A.x + B.x)/2, my = Math.max(A.y, B.y) + 46 + Math.abs(A.x - B.x)*0.08;
+  return `M${A.x} ${A.y} Q${mx} ${Math.min(my, 478)} ${B.x} ${B.y}`;
+}
+function draw(){
+  $('#wires').innerHTML = S.wires.map((w,i) => `<path class="wire" d="${wirePath(w[0],w[1])}" stroke="${wireColor(w)}"/><path class="wirehit" data-w="${i}" d="${wirePath(w[0],w[1])}"><title>Klik untuk melepas kabel</title></path>`).join('');
+  $('#terms').innerHTML = Object.entries(TERM).map(([id,t]) => {
+    const cls = ['term', S.sel === id ? 'sel' : '', S.bad.includes(id) ? 'bad' : ''].join(' ');
+    const lab = t.label ? `<text x="${t.x}" y="${t.y - 24}" text-anchor="middle" class="tl">${t.label}</text>` : '';
+    const sub = t.sub ? `<text x="${t.x}" y="${t.y + (id==='LF'||id==='LN' ? 34 : 38)}" text-anchor="middle" class="ts">${t.sub}</text>` : '';
+    return `<g class="${cls}" data-t="${id}" tabindex="0" role="button" aria-label="${t.name}${S.sel===id?', terpilih':''}"><circle r="26" cx="${t.x}" cy="${t.y}" fill="transparent"/><circle class="ring" r="14" cx="${t.x}" cy="${t.y}"/><circle class="dot" r="5" cx="${t.x}" cy="${t.y}"/></g>${lab}${sub}`;
+  }).join('');
+  const lit = S.on && S.state === 'lit';
+  $('#glow').setAttribute('opacity', lit ? '1' : '0');
+  $('#bulb').setAttribute('fill', lit ? '#FFE9A0' : '#F1F4FA');
+  $('#fil').setAttribute('stroke', lit ? '#E8661F' : '#8A94AA');
+  $('#rockTop').setAttribute('fill', S.on ? '#FFFEFB' : '#C9D3E6');
+  $('#rockBot').setAttribute('fill', S.on ? '#C9D3E6' : '#FFFEFB');
+  $('#rockTxt').textContent = S.on ? 'ON' : 'OFF';
+  $('#rocker').setAttribute('aria-checked', String(S.on));
+  const trip = S.state === 'trip';
+  $('#lever').setAttribute('y', trip ? '104' : '76');
+  $('#lever').setAttribute('fill', trip ? '#B42318' : '#1C7A4C');
+  $('#leverTxt').textContent = trip ? 'TRIP' : 'ON';
+  $('#sKabel').textContent = `Kabel ${S.wires.length}`;
+  $('#sUji').textContent = `Uji ${S.tests} kali`;
+}
+function changed(){
+  if(S.on || S.state !== 'idle'){ S.on = false; S.state = 'idle' }
+  S.bad = [];
+}
+function clickTerm(id){
+  if(!S.sel){ S.sel = id; draw(); setMsg('info', `${TERM[id].name} dipilih`, 'Sekarang klik terminal tujuan untuk memasang kabel.'); return }
+  if(S.sel === id){ S.sel = null; draw(); setMsg('info', 'Pilihan dibatalkan', 'Klik satu terminal untuk mulai menyambung kabel.'); return }
+  const a = S.sel; S.sel = null;
+  if(has(a, id)){ draw(); setMsg('info', 'Kabel sudah ada', `${TERM[a].name} dan ${TERM[id].name} sudah tersambung.`); return }
+  changed();
+  S.wires.push([a, id]);
+  draw();
+  setMsg('info', 'Kabel terpasang', `${TERM[a].name} → ${TERM[id].name}. Lanjutkan, atau tekan sakelar untuk menguji.`);
+}
+function toggle(){
+  if(S.on){
+    S.on = false;
+    const wasOk = S.state === 'lit' && S.lastOk;
+    S.state = 'idle'; draw();
+    setMsg(wasOk ? 'ok' : 'info', 'Sakelar OFF', wasOk ? 'Lampu padam karena sakelar memutus kabel fasa. Rangkaian bekerja dengan benar.' : 'Perbaiki sambungan, lalu tekan sakelar lagi untuk menguji.');
+    return;
+  }
+  S.tests++;
+  const r = diagnose();
+  S.bad = r.bad; S.sel = null; S.lastOk = r.kind === 'ok';
+  if(r.kind === 'short'){ S.on = false; S.state = 'trip'; draw(); setMsg('short', r.title, r.msg + ' MCB dalam posisi trip; perbaiki kabel lalu uji lagi.'); return }
+  S.on = true;
+  S.state = r.lit ? 'lit' : 'dark';
+  draw();
+  if(r.kind === 'ok') setMsg('ok', `Berhasil! Lampu menyala pada uji ke-${S.tests}`, 'Fasa melewati sakelar menuju kontak tengah, netral ke ulir. Tekan sakelar lagi untuk mematikan lampu.');
+  else setMsg(r.kind, r.title, r.msg);
+}
+const board = $('#board');
+board.addEventListener('click', e => {
+  const t = e.target.closest('.term');
+  if(t){ clickTerm(t.dataset.t); return }
+  const w = e.target.closest('.wirehit');
+  if(w){
+    const [a,b] = S.wires[+w.dataset.w];
+    changed(); S.wires.splice(+w.dataset.w, 1); draw();
+    setMsg('info', 'Kabel dilepas', `Kabel ${TERM[a].name} → ${TERM[b].name} sudah dilepas.`);
+    return;
+  }
+  if(e.target.closest('#rocker')) toggle();
+});
+board.addEventListener('keydown', e => {
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  const t = e.target.closest('.term');
+  if(t){ e.preventDefault(); const id = t.dataset.t; clickTerm(id); const n = board.querySelector(`.term[data-t="${id}"]`); if(n) n.focus(); return }
+  if(e.target.closest('#rocker')){ e.preventDefault(); toggle() }
+});
+$('#undo').addEventListener('click', () => {
+  if(!S.wires.length){ setMsg('info', 'Belum ada kabel', 'Klik dua terminal untuk memasang kabel.'); return }
+  changed(); const [a,b] = S.wires.pop(); draw();
+  setMsg('info', 'Kabel dilepas', `Kabel ${TERM[a].name} → ${TERM[b].name} sudah dilepas.`);
+});
+$('#reset').addEventListener('click', () => {
+  S.wires = []; S.sel = null; S.on = false; S.state = 'idle'; S.bad = []; S.tests = 0; draw();
+  setMsg('info', 'Papan dikosongkan', 'Mulai lagi dari terminal L dan N di MCB.');
+});
+const go = screen => {
+  S.screen = screen;
+  for(const el of document.querySelectorAll('[data-screen]')) el.hidden = el.dataset.screen !== screen;
+  $('#bukaK3').hidden = screen !== 'lab';
+  try{ window.scrollTo(0,0) }catch(e){}
+};
+$('#mulai').addEventListener('click', () => { go('lab'); draw() });
+$('#bukaK3').addEventListener('click', () => go('k3'));
+window.claude?.hot?.snapshot?.(() => S);
+const start = d => {
+  if(d && Array.isArray(d.wires) && d.wires.every(w => Array.isArray(w) && TERM[w[0]] && TERM[w[1]])) S = Object.assign(S, d, {sel:null});
+  draw(); go(S.screen === 'lab' ? 'lab' : 'k3');
+};
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
